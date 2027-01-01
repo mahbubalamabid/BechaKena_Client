@@ -7,10 +7,13 @@ import toast from "react-hot-toast";
 import {
   ArrowRight,
   ShieldCheck,
+  Search,
   CreditCard,
   Star,
   Bot,
+  UserPlus,
   ShoppingBag,
+  PackageCheck,
   CheckCircle2,
   Tag,
 } from "lucide-react";
@@ -22,6 +25,33 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import ListingCard from "./ListingCard";
+
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Create Your Account",
+    desc: "Sign up as a Buyer or apply to become a verified Seller with NID verification.",
+    icon: UserPlus,
+  },
+  {
+    step: "02",
+    title: "Browse or List Products",
+    desc: "Filter new and pre-owned products by category, BDT budget, condition, and area, or post your own item.",
+    icon: Search,
+  },
+  {
+    step: "03",
+    title: "Complete Secure Payment",
+    desc: "Pay securely online in BDT with protected checkout.",
+    icon: CreditCard,
+  },
+  {
+    step: "04",
+    title: "Receive & Leave a Review",
+    desc: "Track shipping from seller to doorstep, mark delivered, and rate your seller experience.",
+    icon: PackageCheck,
+  },
+];
 
 const BENEFITS = [
   {
@@ -339,6 +369,48 @@ export default function HomeClient() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* How BechaKena.com Works */}
+      <section className="border-y border-border bg-card py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              How BechaKena.com Works
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Four simple steps from discovery to doorstep delivery.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_IT_WORKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Card key={item.step} className="h-full bg-background/60">
+                  <CardContent className="flex h-full flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="font-display text-xl font-extrabold text-muted-foreground/40">
+                          {item.step}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-display text-lg font-bold text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* Why Choose BechaKena */}
